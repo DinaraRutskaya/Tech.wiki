@@ -71,6 +71,7 @@ Consumer периодически проверяет, есть ли для не�
 Для помещения задачи в очередь, используется метод **PutAsync** с параметрами **tasks**, **options**, **timeout**. Возвращаемый тип - стек Task<EshelonPutResult>.
 
 Параметр **Tasks** - стек задач типа EchelonTask.
+
 EchelonTask(Guid id, string type, IDictionary<string, string> content) 
 
 В параметре **Options** содержатся данные о стратегии возвращения задания в очередь (EchelonRetryStrategy), максимальном числе попыток возвращения (maxAttempts), временной задержке перед выполнением задания (initialDelaySeconds), времени жизни задания (timeToLiveSeconds) и его приоритете (priority).
