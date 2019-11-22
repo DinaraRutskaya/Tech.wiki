@@ -75,8 +75,8 @@ EchelonTask(Guid id, string type, IDictionary<string, string> content)
 
 В параметре **Options** содержатся данные о стратегии возвращения задания в очередь (EchelonRetryStrategy), максимальном числе попыток возвращения (maxAttempts), временной задержке перед выполнением задания (initialDelaySeconds), времени жизни задания (timeToLiveSeconds) и его приоритете (priority).
 
-public EchelonTaskOptions(
 
+public EchelonTaskOptions(
             EchelonRetryStrategy retryStrategies,
 
             int maxAttempts = 5,
@@ -90,8 +90,7 @@ public EchelonTaskOptions(
         ) 
 
 
-Параметр **timeout**
-
+Параметр **timeout** - временной интервал нахождения задания в очередь.
 
 
 
