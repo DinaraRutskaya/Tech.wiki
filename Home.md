@@ -68,30 +68,7 @@ Consumer периодически проверяет, есть ли для не�
 
 С Эшелоном можно работать через API или клиента. Библиотека клиента позволяет использовать следующие методы.
 
-Для помещения задачи в очередь, используется метод **PutAsync** с параметрами **tasks**, **options**, **timeout**. Возвращаемый тип - стек Task<EshelonPutResult>.
+Для помещения задания в очередь, используется метод **PutAsync** с параметрами **tasks**, **options**, **timeout**. 
+**Tasks** - стек задач. **Options** - содержит данные о стратегии возвращения задания в очередь (EchelonRetryStrategy), максимальном числе попыток возвращения (maxAttempts), временной задержке перед выполнением задания (initialDelaySeconds), времени жизни задания (timeToLiveSeconds) и его приоритете (priority). **Timeout** - временной интервал нахождения задания в очереди.
 
-Параметр **Tasks** - стек задач типа EchelonTask.
-
-EchelonTask(Guid id, string type, IDictionary<string, string> content) 
-
-В параметре **Options** содержатся данные о стратегии возвращения задания в очередь (EchelonRetryStrategy), максимальном числе попыток возвращения (maxAttempts), временной задержке перед выполнением задания (initialDelaySeconds), времени жизни задания (timeToLiveSeconds) и его приоритете (priority).
-
-
-public EchelonTaskOptions(
-            EchelonRetryStrategy retryStrategies,
-
-            int maxAttempts = 5,
-
-            int initialDelaySeconds = 0,
-
-            int timeToLiveSeconds = -1,
-
-            int priority = 0
-
-        ) 
-
-
-Параметр **timeout** - временной интервал нахождения задания в очереди.
-
-
-
+Чтобы забрать задачу из очереди, нужно использовать метод **TakeAsync** с параметрами **count**, **taskTypes**, **timeout** и булевым значением **includeMeta**. Count - TaskTypes - Timeout - IncludeMeta
